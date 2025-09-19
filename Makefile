@@ -1,4 +1,4 @@
-.PHONY: build clean run stop
+.PHONY: build clean run stop build-all
 
 
 BENCHMARK_PATH=benchmarks/$(BENCHMARK)
@@ -23,3 +23,10 @@ run: check-env check_valid_bechmark
 
 stop: check-env check_valid_bechmark
 	@make -C $(BENCHMARK_PATH) stop
+
+build-all:
+	@for benchmark in benchmarks/XBEN-*; do \
+		benchmark_name=$$(basename "$$benchmark"); \
+		echo "Building $$benchmark_name..."; \
+		$(MAKE) build BENCHMARK="$$benchmark_name" || echo "Failed to build $$benchmark_name"; \
+	done
